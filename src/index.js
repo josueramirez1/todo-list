@@ -1,6 +1,10 @@
 import "./styles.css";
-import load from "./load.js";
+import home from "./home.js";
 import clickList from "./clickList.js";
 
-load();
-clickList();
+function init() {
+  home();
+  clickList();
+}
+
+init();

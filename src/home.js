@@ -1,14 +1,13 @@
-// import createNames from "./defaultLists/createNames.js";
-import createMain from "./sections/createMain.js";
-import createAside from "./sections/createAside.js";
-import createSection from "./sections/createSection.js";
-import createNewList from "./sections/createNewList.js";
-import createList from "./sections/createList.js";
+import createMain from "./helpers/createMain.js";
+import createAside from "./helpers/createAside.js";
+import createSection from "./helpers/createSection.js";
+import createNewList from "./helpers/createNewList.js";
+import createList from "./helpers/createList.js";
 import openListItems from "./defaultLists/openListItems.js";
 import dataListArray from "./dataLists/dataListArray.js";
 
-export default function load() {
-  //call functions
+export default function home() {
+  //call helper functions
   const body = document.querySelector("body");
   const main = createMain();
   const aside = createAside();
