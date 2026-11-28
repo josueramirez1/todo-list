@@ -1,8 +1,7 @@
-import createLocalStorage from "./createLocalStorage.js";
-import createSectionItems from "./createSectionItems.js";
-import createSectionTitle from "./createSectionTitle.js";
-import dataListArray from "../dataLists/dataListArray.js";
-import createSectionBlankItems from "./createSectionBlankItems.js";
+import createLocalStorage from "./helpers/createLocalStorage.js";
+import createSectionItems from "./helpers/createSectionItems.js";
+import createSectionTitle from "./helpers/createSectionTitle.js";
+import dataListArray from "./dataLists/dataListArray.js";
 
 export default function openListItems(clickedItem = "Inbox") {
   let item;

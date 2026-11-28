@@ -1,10 +1,10 @@
 import "./styles.css";
 import home from "./home.js";
-import clickList from "./clickList.js";
+import click from "./click.js";
 
 function init() {
   home();
-  clickList();
+  click();
 }
 
 init();
