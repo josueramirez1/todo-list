@@ -2,7 +2,9 @@ import openListItems from "./openListItems.js";
 
 export default function click() {
   const asideDefaultList = [...document.querySelector("#aside-lists").children];
+  const asideNewList = document.querySelector("#aside-new-list");
 
+  //if user clicks on aside list items...
   asideDefaultList.forEach((asideDefaultItem) => {
     asideDefaultItem.addEventListener("click", (e) => {
       const section = document.querySelector("#section");
