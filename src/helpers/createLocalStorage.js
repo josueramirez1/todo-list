@@ -1,18 +1,18 @@
-function createLocalStorage(dataListArray) {
+function createLocalStorage(dataListObj) {
   //data list is imported
   //loop begins.
-  for (let i = 0; i < dataListArray.length; i++) {
+  for (let i = 0; i < dataListObj.length; i++) {
     //since each name has an individual array a loop is created to get each one and check if it exists
     //if it does not exist one is created and an empty array is made for it
     const addIn = [""];
-    dataListArray[i].listItems = [...dataListArray[i].listItems, ...addIn];
+    dataListObj[i].listItems = [...dataListObj[i].listItems, ...addIn];
     localStorage.setItem(
-      dataListArray[i].title,
-      JSON.stringify(dataListArray[i].listItems),
+      dataListObj[i].title,
+      JSON.stringify(dataListObj[i].listItems),
     );
   }
 
-  return dataListArray;
+  return dataListObj;
 }
 
 export default createLocalStorage;

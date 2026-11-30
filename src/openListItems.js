@@ -2,46 +2,40 @@ import createLocalStorage from "./helpers/createLocalStorage.js";
 import createSectionItems from "./helpers/createSectionItems.js";
 import createSectionTitle from "./helpers/createSectionTitle.js";
 
-export default function openListItems(dataListArray, clickedItem = "Inbox") {
+export default function openListItems(dataListObj, clickedItem = "Inbox") {
   let item;
-  let itemsInLocalStorage = [];
+  let sectionTitle;
+  let sectionItems;
+  let dataObj = { ...dataListObj };
+  console.log(dataObj);
 
-  //loop to find any values already in local storage
-  for (let i = 0; i < dataListArray.length; i++) {
-    let title = localStorage.getItem(dataListArray[i].title);
-    if (!title) {
-      continue;
-    } else {
-      itemsInLocalStorage.push(JSON.parse(title));
-    }
+  if (!dataListObj) {
+    item = dataListObj.find((item) => item.title === clickedItem);
   }
 
-  //conditional statement
-  //if no local storage, create it (adding empty string to represent extra div) and load the default ui
-  if (itemsInLocalStorage.length <= 0) {
-    //this function will change the datalistarray from there, adding
-    dataListArray = createLocalStorage(dataListArray);
-    itemsInLocalStorage = dataListArray.map((item) => item.listItems);
-    item = dataListArray.find((item) => item.title === clickedItem);
+  //if no local storage create it
+  const isInLocalStorage = dataListObj.find((item) => {
+    return localStorage.getItem(item.title);
+  });
+  if (!isInLocalStorage) {
+    dataObj = createLocalStorage(dataListObj);
+    //load default ui
+    item = dataObj.find((item) => item.title === clickedItem);
   }
 
-  //if there is data in the itemInLocalStorage variable then update them in the dataListArray
-  //also make the default ui appear for now
-  if (itemsInLocalStorage.length > 0) {
-    itemsInLocalStorage.forEach((arr, index) => {
-      //if arr is filled, add an empty div to fill in later
-      if (arr.every((value) => value)) {
-        const addIn = [""];
-        arr = [...arr, ...addIn];
-      }
-      dataListArray[index].listItems = arr;
-    });
-    itemsInLocalStorage = dataListArray.map((item) => item.listItems);
-    item = dataListArray.find((item) => item.title === clickedItem);
+  console.log(dataObj);
+
+  if (dataListObj) {
+    // const section = document.querySelector("#section").replaceChildren();
+    // console.log(section);
+    const addIn = [""];
+    item = dataListObj.find((item) => item.title === clickedItem);
+    let updatedArr = [...item.listItems, ...addIn];
+    localStorage.setItem(item.title, JSON.stringify(updatedArr));
+    item.listItems = updatedArr;
   }
 
-  const sectionTitle = createSectionTitle(item);
-  const sectionItems = createSectionItems(item);
-
+  sectionTitle = createSectionTitle(item);
+  sectionItems = createSectionItems(item);
   return { sectionTitle, sectionItems };
 }

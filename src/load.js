@@ -1,11 +1,10 @@
 import openListItems from "./openListItems.js";
 
-export default function load(section, lists, dataListArray) {
+export default function load(section, lists, dataListObj) {
   //making a new object to not mutate original practice apiData
 
-  console.log(dataListArray);
   //this load the aside section
-  dataListArray.forEach((name) => {
+  dataListObj.forEach((name) => {
     const asideListNameDiv = document.createElement("div");
     const asideListNameSpan = document.createElement("span");
     const asideListNameIcon = document.createElement("i");
@@ -20,7 +19,7 @@ export default function load(section, lists, dataListArray) {
     lists.append(asideListNameDiv);
   });
   //this loads the section depending on what is passed or what is the default
-  const { sectionTitle, sectionItems } = openListItems(dataListArray);
+  const { sectionTitle, sectionItems } = openListItems(dataListObj);
 
   section.append(sectionTitle, sectionItems);
 }

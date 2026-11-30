@@ -4,9 +4,9 @@ import click from "./click.js";
 import apiData from "./dataLists/apiData.js";
 
 function init() {
-  const dataListArray = [...apiData];
-  home(dataListArray);
-  click(dataListArray);
+  const dataListObj = [...apiData];
+  home(dataListObj);
+  click(dataListObj);
 }
 
 init();
