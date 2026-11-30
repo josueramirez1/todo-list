@@ -5,22 +5,22 @@ import dataListArray from "./dataLists/dataListArray.js";
 
 export default function openListItems(clickedItem = "Inbox") {
   let item;
-  //loop to find any values already in local storage
   let itemsInLocalStorage = [];
+
+  //loop to find any values already in local storage
   for (let i = 0; i < dataListArray.length; i++) {
-    let values = localStorage.getItem(dataListArray[i].title);
-    if (!values) {
+    let title = localStorage.getItem(dataListArray[i].title);
+    if (!title) {
       continue;
     } else {
-      itemsInLocalStorage.push(JSON.parse(values));
+      itemsInLocalStorage.push(JSON.parse(title));
     }
   }
   //conditional statement
-  //if no local storage, create it and load the default ui
+  //if no local storage, create it (adding empty string to represent extra div) and load the default ui
   if (itemsInLocalStorage.length <= 0) {
     createLocalStorage();
     item = dataListArray.find((item) => item.title === clickedItem);
-    console.log(item);
   }
 
   //if there is data in the itemInLocalStorage variable then update them in the dataListArray
@@ -28,6 +28,7 @@ export default function openListItems(clickedItem = "Inbox") {
   if (itemsInLocalStorage.length > 0) {
     itemsInLocalStorage.forEach((arr, index) => {
       dataListArray[index].listItems = arr;
+      //if arr is filled, add an empty div to fill in later
     });
     item = dataListArray.find((item) => item.title === clickedItem);
   }
