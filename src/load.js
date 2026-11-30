@@ -21,5 +21,6 @@ export default function load(section, lists, dataListArray) {
   });
   //this loads the section depending on what is passed or what is the default
   const { sectionTitle, sectionItems } = openListItems(dataListArray);
+
   section.append(sectionTitle, sectionItems);
 }

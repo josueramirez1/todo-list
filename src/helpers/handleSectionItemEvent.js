@@ -2,6 +2,7 @@ import openListItems from "../openListItems.js";
 
 export default function handleSectionItemEvent(e, dataListArray) {
   let initialContent = "";
+  let sectionListItems = document.querySelector(".section-list-items");
   const parent = e.target.closest(".section-list-item");
   const child = [...parent.children].find((c) => c.closest("label"));
   child.contentEditable = "true";
@@ -13,8 +14,7 @@ export default function handleSectionItemEvent(e, dataListArray) {
       const updatedLabels = labels.map((label) => label.textContent);
       localStorage.setItem(title, JSON.stringify(updatedLabels));
       //if every label is full with text, add a new blank item
-      console.log(title);
-      openListItems(title);
+      openListItems(dataListArray, title);
     }
   });
   child.focus();

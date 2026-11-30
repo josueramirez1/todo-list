@@ -1,9 +1,6 @@
-import createSectionBlankItems from "./createSectionBlankItems.js";
-
 export default function createSectionItems(item) {
   let listDiv = document.createElement("div");
   listDiv.classList.add("section-list-items");
-  //list items
 
   //create section items
   item.listItems.forEach((text) => {
@@ -21,9 +18,6 @@ export default function createSectionItems(item) {
     listItem.append(input, label);
     listDiv.appendChild(listItem);
   });
-  // //create an extra blank item
-  // const blankItems = createSectionBlankItems(item);
-  // listDiv.appendChild(blankItems);
 
   return listDiv;
 }

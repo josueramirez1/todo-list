@@ -31,12 +31,12 @@ export default function openListItems(dataListArray, clickedItem = "Inbox") {
     itemsInLocalStorage.forEach((arr, index) => {
       //if arr is filled, add an empty div to fill in later
       if (arr.every((value) => value)) {
-        console.log("true");
         const addIn = [""];
         arr = [...arr, ...addIn];
       }
       dataListArray[index].listItems = arr;
     });
+    itemsInLocalStorage = dataListArray.map((item) => item.listItems);
     item = dataListArray.find((item) => item.title === clickedItem);
   }
 
