@@ -6,33 +6,28 @@ export default function openListItems(dataListObj, clickedItem = "Inbox") {
   let item;
   let sectionTitle;
   let sectionItems;
-  let dataObj = { ...dataListObj };
-  console.log(dataObj);
+  let dataObj = [...dataListObj];
 
-  if (!dataListObj) {
+  if (!dataObj) {
     item = dataListObj.find((item) => item.title === clickedItem);
   }
 
   //if no local storage create it
-  const isInLocalStorage = dataListObj.find((item) => {
-    return localStorage.getItem(item.title);
-  });
-  if (!isInLocalStorage) {
-    dataObj = createLocalStorage(dataListObj);
+  if (!dataObj.find((item) => localStorage.getItem(item.title))) {
+    dataObj = createLocalStorage(dataObj);
     //load default ui
     item = dataObj.find((item) => item.title === clickedItem);
   }
 
-  console.log(dataObj);
-
-  if (dataListObj) {
-    // const section = document.querySelector("#section").replaceChildren();
-    // console.log(section);
-    const addIn = [""];
+  //
+  if (dataObj) {
     item = dataListObj.find((item) => item.title === clickedItem);
-    let updatedArr = [...item.listItems, ...addIn];
-    localStorage.setItem(item.title, JSON.stringify(updatedArr));
-    item.listItems = updatedArr;
+    if (dataObj.find((item) => localStorage.getItem(item.title).length <= 0)) {
+      const addIn = [""];
+      let updatedArr = [...item.listItems, ...addIn];
+      localStorage.setItem(item.title, JSON.stringify(updatedArr));
+      item.listItems = updatedArr;
+    }
   }
 
   sectionTitle = createSectionTitle(item);

@@ -7,7 +7,7 @@ export default function click(dataListObj) {
 
     //when user clicks on one of aside list items
     if (e.target.closest(".aside-list-item"))
-      handleAsideListItems(e, dataListObj);
+      handleAsideListItems(e, dataListObj, section);
 
     //when user clicks on section item
     if (e.target.closest(".section-list-item")) {

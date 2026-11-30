@@ -2,6 +2,9 @@ import openListItems from "../openListItems.js";
 
 export default function handleSectionItemEvent(e, dataListObj) {
   let initialContent = "";
+  let listDiv;
+  let section = document.querySelector("#section");
+
   const parent = e.target.closest(".section-list-item");
   const child = [...parent.children].find((c) => c.closest("label"));
   child.contentEditable = "true";
@@ -14,10 +17,11 @@ export default function handleSectionItemEvent(e, dataListObj) {
       const updatedLabels = labels.map((label) => label.textContent);
       const objInFocus = dataListObj.find((obj) => (obj.title = sectionTitle));
       objInFocus.listItems = updatedLabels;
-      const section = document.querySelector("#section");
-      console.log(section);
-      openListItems(dataListObj, objInFocus.title);
+      listDiv = openListItems(dataListObj, objInFocus.title);
+      section.replaceChildren();
+      section.append(listDiv.sectionTitle, listDiv.sectionItems);
     }
   });
   child.focus();
+  return section;
 }
