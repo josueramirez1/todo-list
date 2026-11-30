@@ -1,9 +1,8 @@
 import createLocalStorage from "./helpers/createLocalStorage.js";
 import createSectionItems from "./helpers/createSectionItems.js";
 import createSectionTitle from "./helpers/createSectionTitle.js";
-import dataListArray from "./dataLists/dataListArray.js";
 
-export default function openListItems(clickedItem = "Inbox") {
+export default function openListItems(dataListArray, clickedItem = "Inbox") {
   let item;
   let itemsInLocalStorage = [];
 
@@ -16,10 +15,13 @@ export default function openListItems(clickedItem = "Inbox") {
       itemsInLocalStorage.push(JSON.parse(title));
     }
   }
+
   //conditional statement
   //if no local storage, create it (adding empty string to represent extra div) and load the default ui
   if (itemsInLocalStorage.length <= 0) {
-    createLocalStorage();
+    //this function will change the datalistarray from there, adding
+    dataListArray = createLocalStorage(dataListArray);
+    itemsInLocalStorage = dataListArray.map((item) => item.listItems);
     item = dataListArray.find((item) => item.title === clickedItem);
   }
 
@@ -27,8 +29,13 @@ export default function openListItems(clickedItem = "Inbox") {
   //also make the default ui appear for now
   if (itemsInLocalStorage.length > 0) {
     itemsInLocalStorage.forEach((arr, index) => {
-      dataListArray[index].listItems = arr;
       //if arr is filled, add an empty div to fill in later
+      if (arr.every((value) => value)) {
+        console.log("true");
+        const addIn = [""];
+        arr = [...arr, ...addIn];
+      }
+      dataListArray[index].listItems = arr;
     });
     item = dataListArray.find((item) => item.title === clickedItem);
   }

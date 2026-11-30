@@ -1,4 +1,4 @@
-const dataListArray = [
+const apiData = [
   {
     title: "Inbox",
     fontAwesomeClass: ["fa-solid", "fa-inbox"],
@@ -26,4 +26,4 @@ const dataListArray = [
   },
 ];
 
-export default dataListArray;
+export default apiData;

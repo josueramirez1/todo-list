@@ -1,4 +1,4 @@
-export default function createListTitle(item) {
+export default function createSectionTitle(item) {
   const listTitle = document.createElement("h1");
   const listTitleS = document.createElement("span");
   const listTitleI = document.createElement("i");

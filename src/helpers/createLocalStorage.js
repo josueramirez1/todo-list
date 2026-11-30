@@ -1,6 +1,4 @@
-import dataListArray from "../dataLists/dataListArray.js";
-
-function createLocalStorage() {
+function createLocalStorage(dataListArray) {
   //data list is imported
   //loop begins.
   for (let i = 0; i < dataListArray.length; i++) {
@@ -14,7 +12,7 @@ function createLocalStorage() {
     );
   }
 
-  console.log(dataListArray);
+  return dataListArray;
 }
 
 export default createLocalStorage;

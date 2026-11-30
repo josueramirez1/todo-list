@@ -1,4 +1,6 @@
-export default function handleSectionItemEvent(e) {
+import openListItems from "../openListItems.js";
+
+export default function handleSectionItemEvent(e, dataListArray) {
   let initialContent = "";
   const parent = e.target.closest(".section-list-item");
   const child = [...parent.children].find((c) => c.closest("label"));
@@ -11,6 +13,8 @@ export default function handleSectionItemEvent(e) {
       const updatedLabels = labels.map((label) => label.textContent);
       localStorage.setItem(title, JSON.stringify(updatedLabels));
       //if every label is full with text, add a new blank item
+      console.log(title);
+      openListItems(title);
     }
   });
   child.focus();

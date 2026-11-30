@@ -1,16 +1,17 @@
 import handleSectionItemEvent from "./helpers/handleSectionItemEvent.js";
 import handleAsideListItems from "./helpers/handleAsideListItems.js";
 
-export default function click() {
+export default function click(dataListArray) {
   document.addEventListener("click", (e) => {
     const asideNewList = document.querySelector("#aside-new-list");
 
     //when user clicks on one of aside list items
-    if (e.target.closest(".aside-list-item")) handleAsideListItems(e);
+    if (e.target.closest(".aside-list-item"))
+      handleAsideListItems(e, dataListArray);
 
     //when user clicks on section item
     if (e.target.closest(".section-list-item")) {
-      handleSectionItemEvent(e);
+      handleSectionItemEvent(e, dataListArray);
     }
   });
 
