@@ -19,7 +19,9 @@ export default function load(section, lists, dataListObj) {
     lists.append(asideListNameDiv);
   });
   //this loads the section depending on what is passed or what is the default
-  const { sectionTitle, sectionItems } = openListItems(dataListObj);
+  const { sectionTitle, sectionItems, data } = openListItems(dataListObj);
 
   section.append(sectionTitle, sectionItems);
+
+  return data;
 }

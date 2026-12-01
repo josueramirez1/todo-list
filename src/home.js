@@ -19,5 +19,6 @@ export default function home(dataListObj) {
   main.append(aside, section);
   aside.append(lists, newList);
 
-  load(section, lists, dataListObj);
+  const data = load(section, lists, dataListObj);
+  return data;
 }

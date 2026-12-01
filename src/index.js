@@ -5,8 +5,8 @@ import apiData from "./dataLists/apiData.js";
 
 function init() {
   const dataListObj = [...apiData];
-  home(dataListObj);
-  click(dataListObj);
+  const data = home(dataListObj);
+  click(data);
 }
 
 init();

@@ -23,5 +23,4 @@ export default function handleSectionItemEvent(e, dataListObj) {
     }
   });
   child.focus();
-  return section;
 }
