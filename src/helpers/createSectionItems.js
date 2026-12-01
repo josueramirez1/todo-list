@@ -3,7 +3,16 @@ export default function createSectionItems(item) {
   listDiv.classList.add("section-list-items");
 
   //create section items
-  item.listItems.forEach((text) => {
+  //if array has nothing, push a string which will update the data and create a label
+  if (item.listItems.length <= 0) item.listItems.push("");
+  //find last item and if item is not empty push a string to update data and create a label
+  for (let i = 0; i < item.listItems.length; i++) {
+    if (item.listItems[i] === item.listItems[item.listItems.length - 1]) {
+      if (item.listItems[i] !== "") {
+        item.listItems.push("");
+      }
+    }
+
     const listItem = document.createElement("div");
     listItem.classList.add("section-list-item");
     const input = document.createElement("input");
@@ -14,10 +23,13 @@ export default function createSectionItems(item) {
     input.value = "item";
 
     label.contentEditable = "false";
-    label.textContent = text;
+    label.textContent = item.listItems[i];
     listItem.append(input, label);
     listDiv.appendChild(listItem);
-  });
+  }
+
+  //update local storage
+  localStorage.setItem(item.title, JSON.stringify(item.listItems));
 
   return listDiv;
 }

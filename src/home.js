@@ -5,7 +5,7 @@ import createAsideNewList from "./helpers/createAsideNewList.js";
 import createAsideList from "./helpers/createAsideList.js";
 import load from "./load.js";
 
-export default function home(dataListObj) {
+export default function home(data) {
   //call helper functions
   const body = document.querySelector("body");
   const main = createMain();
@@ -19,6 +19,5 @@ export default function home(dataListObj) {
   main.append(aside, section);
   aside.append(lists, newList);
 
-  const data = load(section, lists, dataListObj);
-  return data;
+  load(section, lists, data);
 }

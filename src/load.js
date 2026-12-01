@@ -1,10 +1,13 @@
-import openListItems from "./openListItems.js";
+import createSectionTitle from "./helpers/createSectionTitle.js";
+import createSectionItems from "./helpers/createSectionItems.js";
+import click from "./click.js";
 
-export default function load(section, lists, dataListObj) {
-  //making a new object to not mutate original practice apiData
+export default function load(section, lists, data) {
+  let item;
 
-  //this load the aside section
-  dataListObj.forEach((name) => {
+  //this loads the aside section
+  console.log(data);
+  data?.forEach((name) => {
     const asideListNameDiv = document.createElement("div");
     const asideListNameSpan = document.createElement("span");
     const asideListNameIcon = document.createElement("i");
@@ -18,10 +21,14 @@ export default function load(section, lists, dataListObj) {
     asideListNameDiv.append(asideListNameIcon, asideListNameSpan);
     lists.append(asideListNameDiv);
   });
-  //this loads the section depending on what is passed or what is the default
-  const { sectionTitle, sectionItems, data } = openListItems(dataListObj);
+
+  //this loads the default section
+  item = data?.find((item) => item.title === "Inbox");
+  const sectionTitle = createSectionTitle(item);
+  const sectionItems = createSectionItems(item);
 
   section.append(sectionTitle, sectionItems);
 
-  return data;
+  //run click function here to provide functionality
+  click(data);
 }

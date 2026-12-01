@@ -26,4 +26,8 @@ const apiData = [
   },
 ];
 
+apiData.forEach((obj) =>
+  localStorage.setItem(obj.title, JSON.stringify(obj.listItems)),
+);
+
 export default apiData;
