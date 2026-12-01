@@ -8,21 +8,26 @@ export default function openListItems(dataListObj, clickedItem = "Inbox") {
   let sectionItems;
   let dataObj = [...dataListObj];
 
-  if (!dataObj) {
-    item = dataListObj.find((item) => item.title === clickedItem);
-  }
-
   //if no local storage create it
-  if (!dataObj.find((item) => localStorage.getItem(item.title))) {
+  if (!dataObj.find((item) => JSON.parse(localStorage.getItem(item.title)))) {
     dataObj = createLocalStorage(dataObj);
     //load default ui
     item = dataObj.find((item) => item.title === clickedItem);
   }
 
-  //
-  if (dataObj) {
+  if (!dataObj) {
     item = dataListObj.find((item) => item.title === clickedItem);
-    if (dataObj.find((item) => localStorage.getItem(item.title).length <= 0)) {
+  } else if (dataObj) {
+    //select default name
+    item = dataObj.find((item) => item.title === clickedItem);
+    //assuming local storage
+    //lets check to see if all spots in array are filled...
+    if (
+      dataObj.find((item) => {
+        //this is an array from local storage
+        return JSON.parse(localStorage.getItem(item.title)).at(-1) !== "";
+      })
+    ) {
       const addIn = [""];
       let updatedArr = [...item.listItems, ...addIn];
       localStorage.setItem(item.title, JSON.stringify(updatedArr));
