@@ -17,7 +17,7 @@ const apiData = [
   },
   {
     title: "Today",
-    fontAwesomeClass: [, "fa-solid", "fa-sun"],
+    fontAwesomeClass: ["fa-solid", "fa-sun"],
     listItems: [
       {
         item: "christmas",
