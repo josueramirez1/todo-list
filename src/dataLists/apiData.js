@@ -1,13 +1,29 @@
+import { format } from "date-fns";
+
 const apiData = [
   {
     title: "Inbox",
     fontAwesomeClass: ["fa-solid", "fa-inbox"],
-    listItems: ["Go to the store", "clean dishes"],
+    listItems: [
+      {
+        item: "Go to the store",
+        deadlineDay: format(new Date(2014, 1, 11), "MM-dd-yyyy"),
+      },
+      {
+        item: "Pick up stuff",
+        deadlineDay: format(new Date(), "MM-dd-yyyy"),
+      },
+    ],
   },
   {
     title: "Today",
     fontAwesomeClass: [, "fa-solid", "fa-sun"],
-    listItems: ["turkey time!"],
+    listItems: [
+      {
+        item: "christmas",
+        deadlineDay: format(new Date(2014, 1, 11), "MM-dd-yyyy"),
+      },
+    ],
   },
   {
     title: "Upcoming",
@@ -25,9 +41,5 @@ const apiData = [
     listItems: [],
   },
 ];
-
-apiData.forEach((obj) =>
-  localStorage.setItem(obj.title, JSON.stringify(obj.listItems)),
-);
 
 export default apiData;

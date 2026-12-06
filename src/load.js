@@ -6,7 +6,6 @@ export default function load(section, lists, data) {
   let item;
 
   //this loads the aside section
-  console.log(data);
   data?.forEach((name) => {
     const asideListNameDiv = document.createElement("div");
     const asideListNameSpan = document.createElement("span");
