@@ -6,7 +6,6 @@ export default function handleAsideListItems(e, data) {
   const section = document.querySelector("#section");
   const activeItem = e.target.closest(".aside-list-item").dataset.itemName;
   item = data.find((item) => item.title === activeItem);
-  console.log(item);
   const sectionTitle = createSectionTitle(item);
   const sectionItems = createSectionItems(item);
   section.replaceChildren(sectionTitle, sectionItems);
