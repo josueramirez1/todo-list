@@ -87,9 +87,16 @@ body {
 
 #section .section-list-item {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
   height: 40px;
   cursor: pointer;
+}
+
+#section .section-list-item .section-div-input-label {
+  display: flex;
+  gap: 16px;
 }
 
 #section .section-list-item input,
