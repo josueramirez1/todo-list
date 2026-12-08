@@ -8,20 +8,18 @@ function init() {
   if (localStorage.length <= 0) {
     data = [...apiData];
   } else {
-    for (let i = 0; i < localStorage.length; i++) {
+    //compare any changes; if changes look different than what was last saved, update it
+    for (let i = 0; i < apiData.length; i++) {
       const key = localStorage.key(i);
-      console.log(key);
-      if (!key) {
+      const value = JSON.parse(localStorage.getItem(key));
+      if (!value) {
         data.push(apiData[i]);
       } else {
-        const value = JSON.parse(localStorage.getItem(key));
         data.push(value);
       }
     }
   }
-
   console.log(data);
-
   home(data);
 }
 
