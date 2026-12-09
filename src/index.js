@@ -6,20 +6,19 @@ function init() {
   let data = [];
 
   if (localStorage.length <= 0) {
+    //if nothing the whole apiData will load and be added but only the Inbox local storage will appear unless others are clicked on
     data = [...apiData];
-  } else {
+    data?.forEach((item) => {
+      localStorage.setItem(item.header, JSON.stringify(item));
+    });
+  } else if (localStorage.length > 0) {
     //compare any changes; if changes look different than what was last saved, update it
-    for (let i = 0; i < apiData.length; i++) {
+    for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
       const value = JSON.parse(localStorage.getItem(key));
-      if (value !== apiData[i]) {
-        data.push(value);
-      } else {
-        data.push(apiData[i]);
-      }
+      data.push(value);
     }
   }
-  console.log(data);
   home(data);
 }
 
