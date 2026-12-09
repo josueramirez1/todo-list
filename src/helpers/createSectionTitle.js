@@ -4,9 +4,10 @@ export default function createSectionTitle(item) {
   const listTitleI = document.createElement("i");
 
   //title
-  listTitle.classList.add(item.title.toLowerCase());
-  listTitle.dataset.itemName = item.title;
-  listTitleS.textContent = item.title;
+
+  listTitle.classList.add(item.header.toLowerCase());
+  listTitle.dataset.header = item.header;
+  listTitleS.textContent = item.header;
   listTitleS.classList.add("section-list-span");
   item.fontAwesomeClass.forEach((element) => {
     listTitleI.classList.add(element);

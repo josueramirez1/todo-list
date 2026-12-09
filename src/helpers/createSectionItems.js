@@ -7,16 +7,20 @@ export default function createSectionItems(item) {
   //if array has nothing, push an object which will update the data and create a label
   if (item.listItems.length <= 0) {
     item.listItems.push({
-      item: "",
-      deadlineDay: format(new Date(), "MM-dd-yyyy"),
+      title: "",
+      description: "",
+      dueDate: format(new Date(), "MM-dd-yyyy"),
+      priority: "",
     });
   }
 
   //if array has all items filled in add another object to array
-  if (item.listItems[item.listItems.length - 1].item !== "") {
+  if (item.listItems[item.listItems.length - 1].title !== "") {
     item.listItems.push({
-      item: "",
-      deadlineDay: format(new Date(), "MM-dd-yyyy"),
+      title: "",
+      description: "",
+      dueDate: format(new Date(), "MM-dd-yyyy"),
+      priority: "",
     });
   }
 
@@ -29,17 +33,17 @@ export default function createSectionItems(item) {
     const span = document.createElement("span");
 
     input.type = "checkbox";
-    input.name = "item";
-    input.value = "item";
+    input.name = "title";
+    input.value = "title";
 
     label.contentEditable = "false";
-    label.textContent = item.listItems[i].item;
+    label.textContent = item.listItems[i].title;
 
     divInputLabel.classList.add("section-div-input-label");
 
-    span.classList.add("deadline-day");
+    span.classList.add("due-date");
     span.contentEditable = "false";
-    span.textContent = item.listItems[i].deadlineDay;
+    span.textContent = item.listItems[i].dueDate;
 
     divInputLabel.append(input, label);
     listItem.append(divInputLabel, span);
@@ -47,7 +51,7 @@ export default function createSectionItems(item) {
   }
 
   //update local storage
-  localStorage.setItem(item.title, JSON.stringify(item));
+  localStorage.setItem(item.header, JSON.stringify(item));
 
   return listDiv;
 }

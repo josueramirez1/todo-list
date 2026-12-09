@@ -2,41 +2,47 @@ import { format } from "date-fns";
 
 const apiData = [
   {
-    title: "Inbox",
+    header: "Inbox",
     fontAwesomeClass: ["fa-solid", "fa-inbox"],
     listItems: [
       {
-        item: "Go to the store",
-        deadlineDay: format(new Date(2014, 1, 11), "MM-dd-yyyy"),
+        title: "Go to the store",
+        description: "I must pick up orange and chicken for dinner",
+        dueDate: format(new Date(2014, 1, 11), "MM-dd-yyyy"),
+        priority: "high",
       },
       {
-        item: "Pick up stuff",
-        deadlineDay: format(new Date(), "MM-dd-yyyy"),
+        title: "Pick up daughter",
+        description: "pick up daughter from school",
+        dueDate: format(new Date(), "MM-dd-yyyy"),
+        priority: "high",
       },
     ],
   },
   {
-    title: "Today",
+    header: "Today",
     fontAwesomeClass: ["fa-solid", "fa-sun"],
     listItems: [
       {
-        item: "christmas",
-        deadlineDay: format(new Date(2014, 1, 11), "MM-dd-yyyy"),
+        title: "christmas",
+        description: "wrap up presents",
+        dueDate: format(new Date(2014, 1, 11), "MM-dd-yyyy"),
+        priority: "medium",
       },
     ],
   },
   {
-    title: "Upcoming",
+    header: "Upcoming",
     fontAwesomeClass: ["fa-solid", "fa-calendar"],
     listItems: [],
   },
   {
-    title: "Anytime",
+    header: "Anytime",
     fontAwesomeClass: ["fa-solid", "fa-house"],
     listItems: [],
   },
   {
-    title: "Someday",
+    header: "Someday",
     fontAwesomeClass: ["fa-solid", "fa-dog"],
     listItems: [],
   },

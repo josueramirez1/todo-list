@@ -10,11 +10,11 @@ export default function handleSectionItemChanges(
 ) {
   let initialContent = "";
   let child = "";
-  const date = [...parent.children].find((s) => s.closest(".deadline-day"));
+  const date = [...parent.children].find((s) => s.closest(".due-date"));
   const text = [...parent.children[0].children].find((t) => t.closest("label"));
 
   if (e.target.closest("label")) child = text;
-  if (e.target.closest(".deadline-day")) child = date;
+  if (e.target.closest(".due-date")) child = date;
 
   child.contentEditable = "true";
 
@@ -29,27 +29,26 @@ export default function handleSectionItemChanges(
 
       //use activename to find object in data
       const activeItemElement = [...section.children].find(
-        (item) => item.dataset.itemName,
+        (item) => item.dataset.header,
       );
-      const activeName = activeItemElement.dataset.itemName;
-      item = data?.find((name) => name.title === activeName);
+      const activeName = activeItemElement.dataset.header;
+      item = data?.find((obj) => obj.header === activeName);
 
       //select updated labels or span depending on child
       if (child.closest("label")) {
         element = [...document.querySelectorAll("label")];
       }
 
-      if (child.closest(".deadline-day")) {
-        element = [...document.querySelectorAll(".deadline-day")];
+      if (child.closest(".due-date")) {
+        element = [...document.querySelectorAll(".due-date")];
       }
 
       elementUpdated = element.map((element) => element.textContent);
 
       //update data with new array
       item.listItems.forEach((obj, index) => {
-        if (child.closest("label")) obj.item = elementUpdated[index];
-        if (child.closest(".deadline-day"))
-          obj.deadlineDay = elementUpdated[index];
+        if (child.closest("label")) obj.header = elementUpdated[index];
+        if (child.closest(".due-date")) obj.dueDate = elementUpdated[index];
       });
 
       //fire functions to create new sections

@@ -6,20 +6,20 @@ export default function load(section, lists, data) {
   let item;
 
   //this loads the aside section
-  data?.forEach((name) => {
+  data?.forEach((obj) => {
     //create element
     const asideListNameDiv = document.createElement("div");
     const asideListNameSpan = document.createElement("span");
     const asideListNameIcon = document.createElement("i");
 
     //text
-    asideListNameSpan.textContent = name.title;
+    asideListNameSpan.textContent = obj.header;
 
     //add classnames and data attribute
     asideListNameSpan.classList.add("aside-list-span");
     asideListNameDiv.classList.add("aside-list-item");
-    asideListNameDiv.dataset.itemName = `${name.title}`;
-    name.fontAwesomeClass.forEach((icon) =>
+    asideListNameDiv.dataset.header = `${obj.header}`;
+    obj.fontAwesomeClass.forEach((icon) =>
       asideListNameIcon.classList.add(icon),
     );
 
@@ -29,7 +29,7 @@ export default function load(section, lists, data) {
   });
 
   //this loads the default section
-  item = data?.find((item) => item.title === "Inbox");
+  item = data?.find((obj) => obj.header === "Inbox");
   const sectionTitle = createSectionTitle(item);
   const sectionItems = createSectionItems(item);
   //create section items is where the blank item is created AND local storage is updated

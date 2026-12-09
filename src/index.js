@@ -12,10 +12,10 @@ function init() {
     for (let i = 0; i < apiData.length; i++) {
       const key = localStorage.key(i);
       const value = JSON.parse(localStorage.getItem(key));
-      if (!value) {
-        data.push(apiData[i]);
-      } else {
+      if (value !== apiData[i]) {
         data.push(value);
+      } else {
+        data.push(apiData[i]);
       }
     }
   }
