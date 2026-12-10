@@ -9,14 +9,15 @@ export default function handleSectionItemChanges(
   e,
 ) {
   let initialContent = "";
-  let child = "";
+  let child = null;
   const date = [...parent.children].find((s) => s.closest(".due-date"));
-  const text = [...parent.children[0].children].find((t) => t.closest("label"));
+  const label = [...parent.children].map((el) => {
+    return [...el.children].find((l) => l.closest(".content"));
+  });
 
-  if (e.target.closest("label")) child = text;
+  if (e.target.closest(".content")) child = label[0];
+
   if (e.target.closest(".due-date")) child = date;
-
-  child.contentEditable = "true";
 
   console.log(child);
 

@@ -97,6 +97,7 @@ body {
 #section .section-list-item .section-div-input-label {
   display: flex;
   gap: 16px;
+  flex: 2;
 }
 
 #section .section-list-item input,
@@ -106,4 +107,6 @@ body {
 
 #section .section-list-item label {
   align-self: center;
+  width: 100%;
+  cursor: text;
 }

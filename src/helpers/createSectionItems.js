@@ -37,6 +37,7 @@ export default function createSectionItems(item) {
     input.value = "title";
 
     label.contentEditable = "false";
+    label.classList.add("content");
     label.textContent = item.listItems[i].title;
 
     divInputLabel.classList.add("section-div-input-label");
