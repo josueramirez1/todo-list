@@ -16,8 +16,6 @@ export default function handleSectionItemEvent(e, data) {
   label[0].contentEditable = "true";
   date.contentEditable = "true";
 
-  // handleSectionItemChanges(item, section, parent, data, e);
-
   label[0].addEventListener(
     "focus",
     () => (labelInitalContent = label[0].textContent),
@@ -37,13 +35,12 @@ export default function handleSectionItemEvent(e, data) {
       //select updated labels or span depending on child
 
       element = [...document.querySelectorAll(".content")];
-      console.log(element);
 
       elementUpdated = element.map((element) => element.textContent);
-      console.log(elementUpdated);
+
       //update data with new array
       item.listItems.forEach(
-        (obj, index) => (obj.header = elementUpdated[index]),
+        (obj, index) => (obj.title = elementUpdated[index]),
       );
 
       //fire functions to create new sections
