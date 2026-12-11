@@ -82,22 +82,32 @@ body {
 #section .section-list-items {
   display: flex;
   flex-direction: column;
+  gap: 16px;
   margin-block-start: 20px;
 }
 
 #section .section-list-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  height: 40px;
   cursor: pointer;
+}
+
+#section .section-list-item .description {
+  width: 100%;
 }
 
 #section .section-list-item .section-div-input-label {
   display: flex;
   gap: 16px;
-  flex: 2;
+}
+
+#section .section-list-item .section-div-input-label-date {
+  display: flex;
+  justify-content: space-between;
+}
+
+#section .section-list-item .description {
+  font-size: 0.8rem;
+  color: rgb(49, 49, 49);
+  margin-left: 1.8rem;
 }
 
 #section .section-list-item input,
