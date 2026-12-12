@@ -5,23 +5,24 @@ export default function handleSectionItemEvent(e, data) {
   let item;
   let dateInitialContent = "";
   let labelInitalContent = "";
+  let descriptionInitialContent = "";
   let section = document.querySelector("#section");
-  const parent = e.target.closest(".section-list-item");
-  const date = [...parent.children].find((s) => s.closest(".due-date"));
-  const label = [...parent.children].map((el) => {
-    return [...el.children].find((l) => l.closest(".content"));
-  });
-  console.log(label);
+  const date = e.target.closest(".due-date");
+  const description = e.target.closest(".description");
+  const label = e.target.closest(".content");
+  console.log(date);
 
-  label[0].contentEditable = "true";
+  label.contentEditable = "true";
   date.contentEditable = "true";
+  description.contentEditable = "true";
 
-  label[0].addEventListener(
+  //label
+  label.addEventListener(
     "focus",
-    () => (labelInitalContent = label[0].textContent),
+    () => (labelInitalContent = label.textContent),
   );
-  label[0].addEventListener("blur", () => {
-    if (label[0].textContent !== labelInitalContent) {
+  label.addEventListener("blur", () => {
+    if (label.textContent !== labelInitalContent) {
       let element;
       let elementUpdated;
 
@@ -50,6 +51,7 @@ export default function handleSectionItemEvent(e, data) {
     }
   });
 
+  //date
   date.addEventListener("focus", () => {
     dateInitialContent = date.textContent;
   });
@@ -74,6 +76,40 @@ export default function handleSectionItemEvent(e, data) {
       //update data with new array
       item.listItems.forEach(
         (obj, index) => (obj.dueDate = elementUpdated[index]),
+      );
+
+      //fire functions to create new sections
+      const sectionTitle = createSectionTitle(item);
+      const sectionItems = createSectionItems(item);
+      section.replaceChildren(sectionTitle, sectionItems);
+    }
+  });
+
+  //description
+  description.addEventListener("focus", () => {
+    descriptionInitialContent = description.textContent;
+  });
+  description.addEventListener("blur", () => {
+    if (description.textContent !== descriptionInitialContent) {
+      let element;
+      let elementUpdated;
+
+      //use activename to find object in data
+      const activeItemElement = [...section.children].find(
+        (item) => item.dataset.header,
+      );
+      const activeName = activeItemElement.dataset.header;
+      item = data?.find((obj) => obj.header === activeName);
+
+      //select updated labels or span depending on child
+
+      element = [...document.querySelectorAll(".description")];
+
+      elementUpdated = element.map((element) => element.textContent);
+
+      //update data with new array
+      item.listItems.forEach(
+        (obj, index) => (obj.description = elementUpdated[index]),
       );
 
       //fire functions to create new sections
