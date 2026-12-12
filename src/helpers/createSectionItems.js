@@ -27,12 +27,14 @@ export default function createSectionItems(item) {
   for (let i = 0; i < item.listItems.length; i++) {
     const sectionListItem = document.createElement("div");
     sectionListItem.classList.add("section-list-item");
-    const sectionDivInputLabel = document.createElement("div");
-    const sectionDivInputLabelDate = document.createElement("div");
+    const sectionInputLabel = document.createElement("div");
+    const sectionInputLabelDate = document.createElement("div");
+    const sectionDescriptionPriority = document.createElement("div");
     const input = document.createElement("input");
     const label = document.createElement("label");
     const span = document.createElement("span");
-    const p = document.createElement("p");
+    const pri = document.createElement("span");
+    const desc = document.createElement("span");
 
     input.type = "checkbox";
     input.name = "title";
@@ -42,20 +44,30 @@ export default function createSectionItems(item) {
     label.classList.add("content");
     label.textContent = item.listItems[i].title;
 
-    sectionDivInputLabel.classList.add("section-div-input-label");
-    sectionDivInputLabelDate.classList.add("section-div-input-label-date");
+    sectionInputLabel.classList.add("section-input-label");
+    sectionInputLabelDate.classList.add("section-input-label-date");
+    sectionDescriptionPriority.classList.add("section-description-priority");
 
     span.classList.add("due-date");
     span.contentEditable = "false";
     span.textContent = item.listItems[i].dueDate;
 
-    p.classList.add("description");
-    p.contentEditable = "false";
-    p.textContent = item.listItems[i].description;
+    desc.classList.add("description");
+    desc.contentEditable = "false";
+    desc.textContent = item.listItems[i].description;
 
-    sectionDivInputLabel.append(input, label);
-    sectionDivInputLabelDate.append(sectionDivInputLabel, span);
-    sectionListItem.append(sectionDivInputLabelDate, p);
+    pri.classList.add("priority");
+    pri.contentEditable = "false";
+    pri.textContent = item.listItems[i].priority;
+
+    if (pri.textContent === "high") pri.style.color = "red";
+    if (pri.textContent === "medium") pri.style.color = "yellow";
+    if (pri.textContent === "low") pri.style.color = "green";
+
+    sectionInputLabel.append(input, label);
+    sectionInputLabelDate.append(sectionInputLabel, span);
+    sectionDescriptionPriority.append(desc, pri);
+    sectionListItem.append(sectionInputLabelDate, sectionDescriptionPriority);
     sectionListDiv.appendChild(sectionListItem);
   }
 

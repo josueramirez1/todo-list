@@ -90,21 +90,18 @@ body {
   cursor: pointer;
 }
 
-#section .section-list-item .description {
-  width: 100%;
-}
-
-#section .section-list-item .section-div-input-label {
+#section .section-list-item .section-input-label {
   display: flex;
   gap: 16px;
 }
 
-#section .section-list-item .section-div-input-label-date {
+#section .section-list-item .section-input-label-date,
+#section .section-list-item .section-description-priority {
   display: flex;
   justify-content: space-between;
 }
 
-#section .section-list-item .description {
+#section .section-list-item .section-description-priority {
   font-size: 0.8rem;
   color: rgb(49, 49, 49);
   margin-left: 1.8rem;
