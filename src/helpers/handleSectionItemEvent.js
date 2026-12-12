@@ -10,112 +10,114 @@ export default function handleSectionItemEvent(e, data) {
   const date = e.target.closest(".due-date");
   const description = e.target.closest(".description");
   const label = e.target.closest(".content");
-  console.log(date);
 
-  label.contentEditable = "true";
-  date.contentEditable = "true";
-  description.contentEditable = "true";
+  if (label) {
+    label.contentEditable = "true";
 
-  //label
-  label.addEventListener(
-    "focus",
-    () => (labelInitalContent = label.textContent),
-  );
-  label.addEventListener("blur", () => {
-    if (label.textContent !== labelInitalContent) {
-      let element;
-      let elementUpdated;
+    //label
+    label.addEventListener("focus", () => {
+      labelInitalContent = label.textContent;
+    });
+    label.addEventListener("blur", () => {
+      if (label.textContent !== labelInitalContent) {
+        let element;
+        let elementUpdated;
 
-      //use activename to find object in data
-      const activeItemElement = [...section.children].find(
-        (item) => item.dataset.header,
-      );
-      const activeName = activeItemElement.dataset.header;
-      item = data?.find((obj) => obj.header === activeName);
+        //use activename to find object in data
+        const activeItemElement = [...section.children].find(
+          (item) => item.dataset.header,
+        );
+        const activeName = activeItemElement.dataset.header;
+        item = data?.find((obj) => obj.header === activeName);
 
-      //select updated labels or span depending on child
+        //select updated labels or span depending on child
 
-      element = [...document.querySelectorAll(".content")];
+        element = [...document.querySelectorAll(".content")];
 
-      elementUpdated = element.map((element) => element.textContent);
+        elementUpdated = element.map((element) => element.textContent);
 
-      //update data with new array
-      item.listItems.forEach(
-        (obj, index) => (obj.title = elementUpdated[index]),
-      );
+        //update data with new array
+        item.listItems.forEach(
+          (obj, index) => (obj.title = elementUpdated[index]),
+        );
 
-      //fire functions to create new sections
-      const sectionTitle = createSectionTitle(item);
-      const sectionItems = createSectionItems(item);
-      section.replaceChildren(sectionTitle, sectionItems);
-    }
-  });
+        //fire functions to create new sections
+        const sectionTitle = createSectionTitle(item);
+        const sectionItems = createSectionItems(item);
+        section.replaceChildren(sectionTitle, sectionItems);
+      }
+    });
+  }
+  if (date) {
+    date.contentEditable = "true";
+    //date
+    date.addEventListener("focus", () => {
+      dateInitialContent = date.textContent;
+    });
+    date.addEventListener("blur", () => {
+      if (date.textContent !== dateInitialContent) {
+        let element;
+        let elementUpdated;
 
-  //date
-  date.addEventListener("focus", () => {
-    dateInitialContent = date.textContent;
-  });
-  date.addEventListener("blur", () => {
-    if (date.textContent !== dateInitialContent) {
-      let element;
-      let elementUpdated;
+        //use activename to find object in data
+        const activeItemElement = [...section.children].find(
+          (item) => item.dataset.header,
+        );
+        const activeName = activeItemElement.dataset.header;
+        item = data?.find((obj) => obj.header === activeName);
 
-      //use activename to find object in data
-      const activeItemElement = [...section.children].find(
-        (item) => item.dataset.header,
-      );
-      const activeName = activeItemElement.dataset.header;
-      item = data?.find((obj) => obj.header === activeName);
+        //select updated labels or span depending on child
 
-      //select updated labels or span depending on child
+        element = [...document.querySelectorAll(".due-date")];
 
-      element = [...document.querySelectorAll(".due-date")];
+        elementUpdated = element.map((element) => element.textContent);
 
-      elementUpdated = element.map((element) => element.textContent);
+        //update data with new array
+        item.listItems.forEach(
+          (obj, index) => (obj.dueDate = elementUpdated[index]),
+        );
 
-      //update data with new array
-      item.listItems.forEach(
-        (obj, index) => (obj.dueDate = elementUpdated[index]),
-      );
+        //fire functions to create new sections
+        const sectionTitle = createSectionTitle(item);
+        const sectionItems = createSectionItems(item);
+        section.replaceChildren(sectionTitle, sectionItems);
+      }
+    });
+  }
+  if (description) {
+    description.contentEditable = "true";
+    //description
+    description.addEventListener("focus", () => {
+      descriptionInitialContent = description.textContent;
+    });
+    description.addEventListener("blur", () => {
+      if (description.textContent !== descriptionInitialContent) {
+        let element;
+        let elementUpdated;
 
-      //fire functions to create new sections
-      const sectionTitle = createSectionTitle(item);
-      const sectionItems = createSectionItems(item);
-      section.replaceChildren(sectionTitle, sectionItems);
-    }
-  });
+        //use activename to find object in data
+        const activeItemElement = [...section.children].find(
+          (item) => item.dataset.header,
+        );
+        const activeName = activeItemElement.dataset.header;
+        item = data?.find((obj) => obj.header === activeName);
 
-  //description
-  description.addEventListener("focus", () => {
-    descriptionInitialContent = description.textContent;
-  });
-  description.addEventListener("blur", () => {
-    if (description.textContent !== descriptionInitialContent) {
-      let element;
-      let elementUpdated;
+        //select updated labels or span depending on child
 
-      //use activename to find object in data
-      const activeItemElement = [...section.children].find(
-        (item) => item.dataset.header,
-      );
-      const activeName = activeItemElement.dataset.header;
-      item = data?.find((obj) => obj.header === activeName);
+        element = [...document.querySelectorAll(".description")];
 
-      //select updated labels or span depending on child
+        elementUpdated = element.map((element) => element.textContent);
 
-      element = [...document.querySelectorAll(".description")];
+        //update data with new array
+        item.listItems.forEach(
+          (obj, index) => (obj.description = elementUpdated[index]),
+        );
 
-      elementUpdated = element.map((element) => element.textContent);
-
-      //update data with new array
-      item.listItems.forEach(
-        (obj, index) => (obj.description = elementUpdated[index]),
-      );
-
-      //fire functions to create new sections
-      const sectionTitle = createSectionTitle(item);
-      const sectionItems = createSectionItems(item);
-      section.replaceChildren(sectionTitle, sectionItems);
-    }
-  });
+        //fire functions to create new sections
+        const sectionTitle = createSectionTitle(item);
+        const sectionItems = createSectionItems(item);
+        section.replaceChildren(sectionTitle, sectionItems);
+      }
+    });
+  }
 }
