@@ -1,12 +1,12 @@
 export default function NewList(title) {
   const fontAwesomeIcon = ["fa-solid", "fa-star"];
   const listItems = [];
-  const deadlineDay = 32;
+  const dueDate = 32;
 
   const getTitle = () => title;
   const getFontAwesomeIcon = () => fontAwesomeIcon;
   const getListItems = () => listItems;
-  const getDeadlineDay = () => deadlineDay;
+  const getDueDate = () => dueDate;
 
-  return { getTitle, getFontAwesomeIcon, getListItems, getDeadlineDay };
+  return { getTitle, getFontAwesomeIcon, getListItems, getDueDate };
 }

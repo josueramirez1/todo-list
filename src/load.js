@@ -29,7 +29,7 @@ export default function load(section, lists, data) {
   });
 
   //this loads the default section
-  item = data?.find((obj) => obj.header === "Inbox");
+  item = data?.find((obj) => obj.header);
   const sectionTitle = createSectionTitle(item);
   const sectionItems = createSectionItems(item);
   //create section items is where the blank item is created AND local storage is updated

@@ -8,13 +8,13 @@ const apiData = [
       {
         title: "Go to the store",
         description: "I must pick up orange and chicken for dinner",
-        dueDate: format(new Date(2014, 1, 11), "MM-dd-yyyy"),
-        priority: "high",
+        dueDate: format(new Date("2014-02-20"), "yyyy-MM-dd"),
+        priority: "low",
       },
       {
         title: "Pick up daughter",
         description: "pick up daughter from school",
-        dueDate: format(new Date(), "MM-dd-yyyy"),
+        dueDate: format(new Date(), "yyyy-MM-dd"),
         priority: "high",
       },
     ],
@@ -26,7 +26,7 @@ const apiData = [
       {
         title: "christmas",
         description: "wrap up presents",
-        dueDate: format(new Date(2014, 1, 11), "MM-dd-yyyy"),
+        dueDate: format(new Date(), "yyyy-MM-dd"),
         priority: "medium",
       },
     ],

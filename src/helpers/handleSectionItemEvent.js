@@ -10,6 +10,7 @@ export default function handleSectionItemEvent(e, data) {
   const date = e.target.closest(".due-date");
   const description = e.target.closest(".description");
   const label = e.target.closest(".content");
+  // const priority
 
   if (label) {
     label.contentEditable = "true";
@@ -120,4 +121,6 @@ export default function handleSectionItemEvent(e, data) {
       }
     });
   }
+
+  // if (priority) {}
 }
