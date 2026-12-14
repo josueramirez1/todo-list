@@ -1,13 +1,8 @@
 import NewList from "../dataLists/NewList.js";
 
 export default function handleNewListItem(data, lists) {
-  const test = NewList();
-  console.log(lists);
-  console.log(data);
-
-  //replace aside list with updated data list
-  data?.push(test);
-  console.log(data);
+  const listObject = NewList();
+  data?.push(listObject);
   lists.replaceChildren();
   data?.forEach((obj) => {
     //create element
