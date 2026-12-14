@@ -66,6 +66,10 @@ body {
   cursor: pointer;
 }
 
+.aside-list-input {
+  width: 70%;
+}
+
 #section {
   flex: 3;
   background-color: rgb(243, 243, 245);

@@ -37,5 +37,5 @@ export default function load(section, lists, data) {
   section.append(sectionTitle, sectionItems);
 
   //run click function here to provide functionality
-  click(data);
+  click(data, lists);
 }

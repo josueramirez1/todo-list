@@ -23,7 +23,6 @@ function init() {
       }
     }
   }
-  console.log(data);
   home(data);
 }
 
