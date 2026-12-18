@@ -1,3 +1,5 @@
+import todoItem from "./todoItem.js";
+
 export default function newList(name = "") {
   const obj = {
     projectName: name,
