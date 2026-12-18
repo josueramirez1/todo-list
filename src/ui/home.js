@@ -10,7 +10,7 @@ export default function home(data) {
   const body = document.querySelector("body");
   const main = createMain();
   const aside = createAside();
-  const section = createSection();
+  const section = createSection(data);
   const lists = createAsideList();
   const newList = createAsideNewList();
 

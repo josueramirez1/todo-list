@@ -1,8 +1,9 @@
+import { projects } from "./logic/projects.js";
 import "./styles.css";
-import home from "./ui/home";
+import home from "./ui/home.js";
 
 function init() {
-  home();
+  home(projects);
 }
 
 init();

@@ -1,6 +1,6 @@
 import todoItem from "./todoItem.js";
 
-export default projects = [
+const projects = [
   {
     projectName: "Inbox",
     fontAwesomeClass: ["fa-solid", "fa-inbox"],
@@ -27,3 +27,5 @@ export default projects = [
     todoItem: todoItem(),
   },
 ];
+
+export { projects };
