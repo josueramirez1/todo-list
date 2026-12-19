@@ -9,7 +9,7 @@ export default function createSection(data) {
   const sectionTitle = createSectionTitle(defaultItem);
   const sectionItems = createSectionItems(defaultItem);
 
-  section.append(sectionTitle);
+  section.append(sectionTitle, sectionItems);
 
   return section;
 }

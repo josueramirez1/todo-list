@@ -4,27 +4,27 @@ const projects = [
   {
     projectName: "Inbox",
     fontAwesomeClass: ["fa-solid", "fa-inbox"],
-    todoItem: todoItem(),
+    todoItems: [todoItem()],
   },
   {
     projectName: "Today",
     fontAwesomeClass: ["fa-solid", "fa-sun"],
-    todoItem: todoItem(),
+    todoItems: [todoItem()],
   },
   {
     projectName: "Upcoming",
     fontAwesomeClass: ["fa-solid", "fa-calendar"],
-    todoItem: todoItem(),
+    todoItems: [todoItem()],
   },
   {
     projectName: "Anytime",
     fontAwesomeClass: ["fa-solid", "fa-house"],
-    todoItem: todoItem(),
+    todoItems: [todoItem()],
   },
   {
     projectName: "Someday",
     fontAwesomeClass: ["fa-solid", "fa-dog"],
-    todoItem: todoItem(),
+    todoItems: [todoItem()],
   },
 ];
 
